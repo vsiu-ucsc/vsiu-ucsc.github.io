@@ -8,10 +8,8 @@
 <button type="button" class="topic topic--{{ topic.key }}" data-topic-filter="{{ topic.key }}" aria-pressed="false">{{ topic.name }}</button>
 {%- endfor %}
 </div>
-{%- for group in site.data.publications %}
-<h3 class="entry-group">{{ group.section }}</h3>
-<ul class="entry-list entry-list--wide-label">
-{%- for pub in group.papers %}
+<ul class="entry-list entry-list--wide-label entry-list--pubs">
+{%- for pub in site.data.publications %}
 <li class="entry" data-topics="{{ pub.topics | join: ' ' }}">
 {%- assign venue = pub.venue | default: "arXiv" %}
 {%- assign logo = nil %}
@@ -44,5 +42,4 @@
 </li>
 {%- endfor %}
 </ul>
-{%- endfor %}
 <p class="entry-note">* indicates equal contribution.</p>

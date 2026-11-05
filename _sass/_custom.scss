@@ -532,6 +532,11 @@ $sidebar-gutter: 64px;
   gap: 0.5em;
 }
 
+/* the publication list sits right under its topic filter, with no group heading */
+.entry-list--pubs {
+  margin-top: 1.5em;
+}
+
 /*
    Venue label: a conference mark beside the venue name. The marks are drawn
    for white backgrounds: bare in the light theme, on a white tile in the dark.
