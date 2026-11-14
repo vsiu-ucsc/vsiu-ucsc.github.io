@@ -5,6 +5,10 @@
 #   venue           - omit for preprints (shown as "arXiv")
 #   url, code, data - optional links
 
+- title: "Refusal Steering Creates Capable and Dangerous Agents"
+  authors: "V. Siu, V. Pavlovich, G. Grant-Richards, N. Maheshwari, Y. Potter, D. Song, C. Wang"
+  topics: [agents, security, interp]
+  venue: EACL 2027 Findings
 - title: "SudoBench: A Contextual Authorization Benchmark for LLM Agents"
   authors: "V. Siu, T. Shi, S. Gu, Z. Wang, D. Song, C. Wang"
   topics: [agents, security]
@@ -17,10 +21,6 @@
   authors: "Y. Sun, X. Han, W. Zhang, et al., V. Siu, et al."
   topics: [agents]
   venue: NeurIPS 2026
-- title: "Refusal Steering Creates Capable and Dangerous Agents"
-  authors: "V. Siu, V. Pavlovich, G. Grant-Richards, N. Maheshwari, Y. Potter, D. Song, C. Wang"
-  topics: [agents, security, interp]
-  venue: BayLearn 2026
 - title: "Component and Dimension Sparsity in Transformer Refusal Mechanisms"
   authors: "V. Siu, G. Grant-Richards, V. Pavlovich, Y. Sun, D. Song, C. Wang"
   topics: [security, interp]
