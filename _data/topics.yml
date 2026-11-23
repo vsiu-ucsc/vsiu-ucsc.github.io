@@ -3,12 +3,12 @@
 # publications.yml. Each key's color is --topic-<key>-color in
 # _sass/theme/_default_{light,dark}.scss.
 
-- key: agents
-  name: Agentic AI
-  short: Agents
 - key: security
-  name: Safety & Security
-  short: Safety & Security
+  name: Security
+  short: Security
 - key: interp
   name: Interpretability
   short: Interpretability
+- key: agents
+  name: Agents
+  short: Agents

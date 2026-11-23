@@ -11,8 +11,6 @@ redirect_from:
 
 I am a PhD student at the University of California, Santa Cruz, advised by <a href="https://cgraywang.github.io/">Prof. Chenguang Wang</a> and very fortunate to closely work with <a href="https://dawnsong.io/">Prof. Dawn Song</a>. I interned at Meta Superintelligence Labs in summer 2026 working on post-training agents, and previously worked at Scale Labs on computer-use. I completed my Bachelor’s degree in Data Science from the Mathematics Department at Washington University in St. Louis, graduating with Highest Distinction. You can find my full CV [here]({{ '/cv/' | relative_url }}).
 
-My research focuses on developing methods to better interpret and ensure the safety and performance of large language models (LLMs) and LLM agents.
-
 <p class="topic-filter">
 {%- for topic in site.data.topics %}
 <a class="topic topic--{{ topic.key }}" href="#publications" data-topic-filter="{{ topic.key }}">{{ topic.name }}</a>
