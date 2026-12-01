@@ -11,6 +11,8 @@ redirect_from:
 
 I am a PhD candidate at the University of California, Santa Cruz, advised by <a href="https://cgraywang.github.io/">Prof. Chenguang Wang</a> and very fortunate to closely work with <a href="https://dawnsong.io/">Prof. Dawn Song</a>. I completed my Bachelor’s degree in Data Science from the Mathematics Department at Washington University in St. Louis, graduating with Highest Distinction. You can find my full CV [here]({{ '/cv/' | relative_url }}).
 
+My research is on the security of LLM agents: formalizing what it means for an agent to be secure, and building evaluations and defenses from those definitions. I also study model internals, using interpretability to understand the mechanisms behind how models refuse and act, and to control them.
+
 <div class="about-extras">
 <p class="topic-filter">
 {%- for topic in site.data.topics %}
@@ -24,7 +26,7 @@ I am a PhD candidate at the University of California, Santa Cruz, advised by <a 
 <a class="badge" href="#experience" title="{{ org.name }}: {{ org.items | map: "when" | reverse | join: ', ' }}" aria-label="{{ org.name }}"><span class="badge__face"><span class="badge__mark" style="--mark: url('{{ '/images/orgs/marks/' | append: org.items.first.logo | relative_url }}')"></span></span>{% if org.size > 1 %}<span class="badge__count">×{{ org.size }}</span>{% endif %}</a>
 {%- endfor %}
 </div>
-<button type="button" class="about-dog" title="Ginger 🐾" aria-label="Pat Ginger"><img class="about-dog__img" src="{{ '/images/dog.png' | relative_url }}" alt="Ginger, my corgi"></button>
+<button type="button" class="about-dog" aria-label="Pat my corgi"><span class="about-dog__note" aria-hidden="true">my dog!<svg viewBox="0 0 40 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4 C14 2 26 6 34 18"/><path d="M27 17 L34 18 L35 11"/></svg></span><img class="about-dog__img" src="{{ '/images/dog.png' | relative_url }}" alt="My corgi"></button>
 </div>
 
 ## <span class="section-mark" aria-hidden="true">📚</span> Publications {#publications}
@@ -91,7 +93,7 @@ I am a PhD candidate at the University of California, Santa Cruz, advised by <a 
 <span class="tile__meta">Rio de Janeiro, Brazil</span>
 </a>
 </div>
-<p class="entry-note">Featured in <a href="https://berkeleyrdi.substack.com/i/186622689/workshop-at-iclr-2026-agents-in-the-wild-safety-security-and-beyond">Agentic AI Weekly by Berkeley RDI</a>. Sponsored by Scale AI, Skywork, Lambda, AG2, Snorkel AI, Donut Labs, and Aveo Research Labs.</p>
+<p class="entry-note">Sponsored by Scale AI, Skywork, Lambda, AG2, Snorkel AI, Donut Labs, and Aveo Research Labs.</p>
 
 <h3 class="entry-group">Open Source</h3>
 <div class="tile-grid">
@@ -143,7 +145,7 @@ I am a PhD candidate at the University of California, Santa Cruz, advised by <a 
 })();
 
 
-/* Clicking Ginger pats her: a hand drops in, she squishes, and "PAT" bursts apart.
+/* Clicking the dog pats her: a hand drops in, she squishes, and "PAT" bursts apart.
    Each click spawns its own hand and letters (removed when done), so pats stack. */
 (function () {
   var dog = document.querySelector('.about-dog');

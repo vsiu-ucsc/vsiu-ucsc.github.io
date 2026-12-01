@@ -631,7 +631,7 @@ $sidebar-gutter: 64px;
    About: a small cutout of the dog in the empty space right of the topic
    chips and badges, its paws on the next heading's rule. A plain cutout
    (Apple Vision subject mask), so it sits on either theme as is. Kept small
-   on purpose; hovering shows her name. Hidden on narrow screens.
+   on purpose; clicking pats her. Hidden on narrow screens.
    ========================================================================== */
 
 .about-extras {
@@ -660,6 +660,35 @@ $sidebar-gutter: 64px;
     width: auto;
     height: 100%;
     transform-origin: 50% 100%;
+  }
+
+  /* the hint: a single small hop when hovered or focused, nothing in words */
+  &:hover &__img,
+  &:focus-visible &__img {
+    animation: dog-hop 0.42s ease-out;
+  }
+
+  /* a margin-note caption with a hand-drawn arrow, so she isn't a random corgi */
+  &__note {
+    position: absolute;
+    top: 14%;
+    right: calc(100% + 0.5em);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.1em;
+    font-size: $type-size-6;
+    font-style: italic;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--global-text-color-light);
+    transform: rotate(-6deg);
+    pointer-events: none;
+
+    svg {
+      width: 2.2em;
+      height: 1.3em;
+      margin-top: 0.55em;
+    }
   }
 
   /* one hand per pat, spawned by the script and removed when its drop ends */
@@ -707,7 +736,19 @@ $sidebar-gutter: 64px;
     &__pat {
       display: none;
     }
+
+    &:hover &__img,
+    &:focus-visible &__img {
+      animation: none;
+    }
   }
+}
+
+@keyframes dog-hop {
+  0% { transform: none; }
+  40% { transform: translateY(-0.3em); }
+  72% { transform: scale(1.04, 0.96); }
+  100% { transform: none; }
 }
 
 @keyframes pat-hand {
