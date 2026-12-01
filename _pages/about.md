@@ -120,13 +120,16 @@ My research is on the security of LLM agents: formalizing what it means for an a
   update();
 })();
 
-/* Topic chips filter the publication list; clicking the active chip clears the filter. */
+/* Topic chips filter the publication list; clicking the active chip shows All.
+   The list opens on "Selected", the only view that shows each paper's tldr. */
 (function () {
   var chips = [].slice.call(document.querySelectorAll('[data-topic-filter]'));
   var papers = [].slice.call(document.querySelectorAll('[data-topics]'));
+  var list = document.querySelector('.entry-list--pubs');
   var active = '';
   function apply(topic) {
     active = topic;
+    if (list) { list.classList.toggle('is-selected-view', active === 'selected'); }
     chips.forEach(function (chip) {
       var on = chip.getAttribute('data-topic-filter') === active;
       chip.classList.toggle('is-active', on);
@@ -142,6 +145,7 @@ My research is on the security of LLM agents: formalizing what it means for an a
       apply(chip.tagName === 'BUTTON' && topic === active ? '' : topic);
     });
   });
+  apply('selected');
 })();
 
 

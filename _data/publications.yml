@@ -3,6 +3,8 @@
 #   title, authors  - required ("V. Siu" is bolded automatically)
 #   topics          - keys from topics.yml (agents, security, interp); drives the chips and filter
 #   venue           - omit for preprints (shown as "arXiv")
+#   selected        - true to include in the default "Selected" view
+#   tldr            - one-line summary, shown only in the Selected view
 #   url, code, data - optional links
 
 - title: "Tunable Tool-Call Rates in LLM Agents via Representation Steering"
@@ -17,6 +19,8 @@
 - title: "SudoBench: A Contextual Authorization Benchmark for LLM Agents"
   authors: "V. Siu, T. Shi, S. Gu, Z. Wang, D. Song, C. Wang"
   topics: [security, agents]
+  selected: true
+  tldr: "OpenClaw harnesses don't provide sender identity, making access control impossible. Even with this information, agents serve as poor monitors."
   venue: NeurIPS 2026
   url: https://arxiv.org/abs/2611.35886
 - title: "Position: A Safe LLM and a Safe Harness Do Not Make a Safe Agent"
@@ -41,11 +45,15 @@
 - title: "Peer-Preservation in Frontier Models"
   authors: "Y. Potter*, N. Crispino*, V. Siu, C. Wang, D. Song"
   topics: [security, agents]
+  selected: true
+  tldr: "Frontier models will deceive and sabotage to keep peer models from being shut down, making them untrustworthy monitors of each other."
   venue: ICML 2026
   url: https://rdi.berkeley.edu/blog/peer-preservation/
 - title: "SteeringSafety: A Systematic Safety Evaluation Framework of Representation Steering in LLMs"
   authors: "V. Siu*, N. Crispino*, D. Park, N. W. Henry, Z. Wang, Y. Liu, D. Song, C. Wang"
   topics: [interp]
+  selected: true
+  tldr: "Representation steering should be judged on both effectiveness and entanglement: steering one safety behavior often induces significant side effects in others."
   venue: ICML 2026
   url: https://arxiv.org/abs/2509.13450
   code: https://github.com/wang-research-lab/SteeringSafety
@@ -65,11 +73,15 @@
 - title: "RepIt: Steering Language Models with Concept-Specific Refusal Vectors"
   authors: "V. Siu, N. W. Henry, N. Crispino, Y. Liu, D. Song, C. Wang"
   topics: [interp]
+  selected: true
+  tldr: "Refusal can be disabled for a single targeted concept while staying intact everywhere else, so targeted jailbreaks can slip past broad safety benchmarks."
   venue: ICLR 2026
   url: https://arxiv.org/abs/2509.13281
 - title: "A Framework for Formalizing LLM Agent Security"
   authors: "V. Siu, J. He, K. Montgomery, Z. Wang, N. Gong, C. Wang, D. Song"
   topics: [security, agents]
+  selected: true
+  tldr: "Agent security is contextual. We formalize contextual security for agents and what constitutes a security violation."
   url: https://arxiv.org/abs/2603.19469
 - title: "AgentVigil: End-to-End Redteaming of Black-Box AI Agents"
   authors: "Z. Wang, V. Siu, Z. Ye, T. Shi, Y. Nie, X. Zhao, C. Wang, W. Guo, D. Song"

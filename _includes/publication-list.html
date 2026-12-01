@@ -1,16 +1,18 @@
 {%- comment -%}
-  Renders _data/publications.yml on the home page, with a topic filter from _data/topics.yml.
+  Renders _data/publications.yml on the home page. Opens on "Selected" (papers with
+  `selected: true`, each with its tldr); "All" and the topic chips show the compact list.
   Venue icons come from images/venues/, picked by name below (ACL and EMNLP share the ARR mark; preprints get arXiv's).
 {%- endcomment -%}
 <div class="topic-filter" role="group" aria-label="Filter publications by topic">
-<button type="button" class="topic is-active" data-topic-filter="" aria-pressed="true">All</button>
+<button type="button" class="topic is-active" data-topic-filter="selected" aria-pressed="true">Selected</button>
+<button type="button" class="topic" data-topic-filter="" aria-pressed="false">All</button>
 {%- for topic in site.data.topics %}
 <button type="button" class="topic topic--{{ topic.key }}" data-topic-filter="{{ topic.key }}" aria-pressed="false">{{ topic.name }}</button>
 {%- endfor %}
 </div>
 <ul class="entry-list entry-list--wide-label entry-list--pubs">
 {%- for pub in site.data.publications %}
-<li class="entry" data-topics="{{ pub.topics | join: ' ' }}">
+<li class="entry" data-topics="{{ pub.topics | join: ' ' }}{% if pub.selected %} selected{% endif %}">
 {%- assign venue = pub.venue | default: "arXiv" %}
 {%- assign logo = nil %}
 {%- if venue contains "NeurIPS" %}{% assign logo = "neurips.png" %}
@@ -31,7 +33,10 @@
 </div>
 </div>
 <div class="entry__body">
-<div class="entry__title">{{ pub.title }}</div>
+<div class="entry__title">{{ pub.title }}{% if pub.selected %}<span class="entry__star" title="Selected paper" aria-label="Selected paper">★</span>{% endif %}</div>
+{%- if pub.tldr %}
+<div class="entry__tldr">{{ pub.tldr }}</div>
+{%- endif %}
 <div class="entry__meta">{{ pub.authors | replace: "V. Siu", "<strong>V. Siu</strong>" }}</div>
 {%- if pub.url or pub.code or pub.data %}
 <div class="entry__links">

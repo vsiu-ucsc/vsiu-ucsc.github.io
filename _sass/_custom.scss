@@ -379,6 +379,30 @@ $sidebar-gutter: 64px;
     font-weight: 600;
   }
 
+  /* small muted star after a selected paper's title, in every view */
+  &__star {
+    margin-left: 0.4em;
+    font-size: 0.8em;
+    vertical-align: 0.08em;
+    color: #c9a227;
+    cursor: default;
+
+    html[data-theme="dark"] & {
+      color: #d6b450;
+    }
+  }
+
+  /* one-line summary, shown only in the publications' Selected view */
+  &__tldr {
+    display: none;
+    margin-top: 0.3em;
+    line-height: 1.45;
+
+    .entry-list--pubs.is-selected-view & {
+      display: block;
+    }
+  }
+
   /* placeholder where linked work will go, e.g. a manuscript not yet public */
   &__note {
     margin-top: 0.45em;
