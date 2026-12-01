@@ -11,6 +11,13 @@ redirect_from:
 
 I am a PhD student at the University of California, Santa Cruz, advised by <a href="https://cgraywang.github.io/">Prof. Chenguang Wang</a> and very fortunate to closely work with <a href="https://dawnsong.io/">Prof. Dawn Song</a>. I completed my Bachelor’s degree in Data Science from the Mathematics Department at Washington University in St. Louis, graduating with Highest Distinction. You can find my full CV [here]({{ '/cv/' | relative_url }}).
 
+<div class="badges" aria-label="Industry experience">
+{%- assign orgs = site.data.experience | group_by: "org" %}
+{%- for org in orgs %}
+<a class="badge" href="#experience"><img class="badge__logo" src="{{ '/images/orgs/' | append: org.items.first.logo | relative_url }}" alt="{{ org.name }}"><span class="badge__when">{{ org.items | map: "when" | reverse | join: ", " }}</span></a>
+{%- endfor %}
+</div>
+
 <p class="topic-filter">
 {%- for topic in site.data.topics %}
 <a class="topic topic--{{ topic.key }}" href="#publications" data-topic-filter="{{ topic.key }}">{{ topic.name }}</a>
@@ -31,6 +38,25 @@ I am a PhD student at the University of California, Santa Cruz, advised by <a hr
 ## <span class="section-mark" aria-hidden="true">📚</span> Publications {#publications}
 
 {% include publication-list.html %}
+
+## <span class="section-mark" aria-hidden="true">💼</span> Experience {#experience}
+
+<ul class="entry-list">
+{%- for job in site.data.experience %}
+<li class="entry">
+<div class="entry__label">{{ job.when }}</div>
+<div class="entry__body">
+<div class="entry__title"><span class="affiliation__logo job__logo"><img src="{{ '/images/orgs/' | append: job.logo | relative_url }}" alt=""></span>{{ job.role }}</div>
+<div class="entry__meta">{{ job.org }}{% if job.area %} · {{ job.area }}{% endif %}</div>
+{%- if job.work %}
+<div class="entry__links">
+{%- for w in job.work %}<a href="{{ w.url }}">{{ w.title }}</a>{% endfor %}
+</div>
+{%- endif %}
+</div>
+</li>
+{%- endfor %}
+</ul>
 
 ## <span class="section-mark" aria-hidden="true">📰</span> Media Coverage {#media}
 

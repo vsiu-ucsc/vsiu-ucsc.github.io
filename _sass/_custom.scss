@@ -585,3 +585,63 @@ $sidebar-gutter: 64px;
 .page__footer-copyright {
   font-size: $type-size-6;
 }
+
+/*
+   Experience: grayscale org badges under the bio, and logos in the timeline.
+   Logos are drawn for white; in the dark theme they are inverted to white
+   rather than set on a white tile, so the badges stay black-and-white.
+   ========================================================================== */
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  margin: 1em 0 1.25em;
+}
+
+.page__content a.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 0.3em 0.75em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 999px;
+  font-size: $type-size-6;
+  font-weight: 600;
+  color: var(--global-text-color-light);
+  text-decoration: none;
+
+  &:hover {
+    color: var(--global-text-color);
+    border-color: var(--global-text-color-light);
+  }
+}
+
+.badge__logo,
+.job__logo img {
+  filter: grayscale(1);
+
+  html[data-theme="dark"] & {
+    filter: grayscale(1) invert(1);
+  }
+}
+
+.badge__logo {
+  display: block;
+  width: auto;
+  height: 1.1em;
+}
+
+.job__logo {
+  margin-right: 0.6em;
+  vertical-align: -0.2em;
+
+  html[data-theme="dark"] & {
+    padding: 0;
+    background: none;
+  }
+
+  img {
+    height: 1.1em;
+  }
+}

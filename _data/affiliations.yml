@@ -1,6 +1,6 @@
-# Affiliations shown in the sidebar under the bio. Logos live in images/orgs/
-# (transparent PNGs, drawn for a white background). One entry per organization:
-# repeat stints go in the same entry's `when`.
+# Current affiliation shown in the sidebar under the bio. Logos live in
+# images/orgs/ (transparent PNGs, drawn for a white background). Industry
+# stints live in experience.yml instead.
 
 - heading: Currently
   items:
@@ -8,14 +8,3 @@
       role: PhD Student
       logo: ucsc.png
       url: https://www.ucsc.edu/
-    - org: Scale AI
-      role: Research Intern
-      when: Oct 2026–present · also Spring 2026
-      logo: scale.png
-
-- heading: Previously
-  items:
-    - org: Meta Superintelligence Labs
-      role: Research Scientist Intern
-      when: Summer 2026
-      logo: meta.png

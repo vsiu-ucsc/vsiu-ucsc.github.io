@@ -18,6 +18,9 @@ main:
   - title: "Publications"
     url: /#publications
 
+  - title: "Experience"
+    url: /#experience
+
   - title: "Media"
     url: /#media
 

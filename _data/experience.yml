@@ -1,0 +1,25 @@
+# Industry experience, one entry per stint, newest first.
+# Drives the grayscale badges under the bio (one per org, grouped by `org`)
+# and the Experience timeline. Logos live in images/orgs/.
+#   org, logo, role, when - required
+#   area                  - optional one-line focus
+#   work                  - optional public outputs: [{title, url}]
+
+- org: Scale AI
+  logo: scale.png
+  role: Research Intern
+  when: Oct 2026–present
+  area: Defensive cybersecurity agents
+- org: Meta Superintelligence Labs
+  logo: meta.png
+  role: Research Scientist Intern
+  when: Summer 2026
+  area: Post-training agents
+- org: Scale AI
+  logo: scale.png
+  role: Visiting Researcher
+  when: Spring 2026
+  area: Computer-use agents
+  work:
+    - title: "ChainWorld: Composing Long-Horizon Desktop Workloads from Atomic OSWorld Tasks"
+      url: https://arxiv.org/abs/2606.21654
