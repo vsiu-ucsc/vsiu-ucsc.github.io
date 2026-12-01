@@ -9,31 +9,23 @@ redirect_from:
 
 ## <span class="section-mark" aria-hidden="true">👋</span> About {#about}
 
-I am a PhD student at the University of California, Santa Cruz, advised by <a href="https://cgraywang.github.io/">Prof. Chenguang Wang</a> and very fortunate to closely work with <a href="https://dawnsong.io/">Prof. Dawn Song</a>. I completed my Bachelor’s degree in Data Science from the Mathematics Department at Washington University in St. Louis, graduating with Highest Distinction. You can find my full CV [here]({{ '/cv/' | relative_url }}).
+I am a PhD candidate at the University of California, Santa Cruz, advised by <a href="https://cgraywang.github.io/">Prof. Chenguang Wang</a> and very fortunate to closely work with <a href="https://dawnsong.io/">Prof. Dawn Song</a>. I completed my Bachelor’s degree in Data Science from the Mathematics Department at Washington University in St. Louis, graduating with Highest Distinction. You can find my full CV [here]({{ '/cv/' | relative_url }}).
 
-<div class="badges" aria-label="Industry experience">
-{%- assign orgs = site.data.experience | group_by: "org" %}
-{%- for org in orgs %}
-<a class="badge" href="#experience"><img class="badge__logo" src="{{ '/images/orgs/' | append: org.items.first.logo | relative_url }}" alt="{{ org.name }}"><span class="badge__when">{{ org.items | map: "when" | reverse | join: ", " }}</span></a>
-{%- endfor %}
-</div>
-
+<div class="about-extras">
 <p class="topic-filter">
 {%- for topic in site.data.topics %}
 <a class="topic topic--{{ topic.key }}" href="#publications" data-topic-filter="{{ topic.key }}">{{ topic.name }}</a>
 {%- endfor %}
 </p>
 
-## <span class="section-mark" aria-hidden="true">📣</span> News {#news}
-
-<ul class="entry-list entry-list--narrow entry-list--scroll">
-{%- for item in site.data.news %}
-<li class="entry">
-<div class="entry__label">{{ item.date }}</div>
-<div class="entry__body">{{ item.text }}</div>
-</li>
+<div class="badges" aria-label="Industry experience">
+{%- assign orgs = site.data.experience | group_by: "org" %}
+{%- for org in orgs %}
+<a class="badge" href="#experience" title="{{ org.name }}: {{ org.items | map: "when" | reverse | join: ', ' }}" aria-label="{{ org.name }}"><span class="badge__face"><span class="badge__mark" style="--mark: url('{{ '/images/orgs/marks/' | append: org.items.first.logo | relative_url }}')"></span></span>{% if org.size > 1 %}<span class="badge__count">×{{ org.size }}</span>{% endif %}</a>
 {%- endfor %}
-</ul>
+</div>
+<button type="button" class="about-dog" title="Ginger 🐾" aria-label="Pat Ginger"><img class="about-dog__img" src="{{ '/images/dog.png' | relative_url }}" alt="Ginger, my corgi"></button>
+</div>
 
 ## <span class="section-mark" aria-hidden="true">📚</span> Publications {#publications}
 
@@ -46,8 +38,14 @@ I am a PhD student at the University of California, Santa Cruz, advised by <a hr
 <li class="entry">
 <div class="entry__label">{{ job.when }}</div>
 <div class="entry__body">
-<div class="entry__title"><span class="affiliation__logo job__logo"><img src="{{ '/images/orgs/' | append: job.logo | relative_url }}" alt=""></span>{{ job.role }}</div>
-<div class="entry__meta">{{ job.org }}{% if job.area %} · {{ job.area }}{% endif %}</div>
+<div class="job__logo-row"><span class="affiliation__logo job__logo"><img src="{{ '/images/orgs/' | append: job.logo | relative_url }}" alt="{{ job.org }}"></span></div>
+<div class="entry__title">{{ job.role }}</div>
+{%- if job.area %}
+<div class="entry__meta">{{ job.area }}</div>
+{%- endif %}
+{%- if job.note %}
+<div class="entry__note">{{ job.note }}</div>
+{%- endif %}
 {%- if job.work %}
 <div class="entry__links">
 {%- for w in job.work %}<a href="{{ w.url }}">{{ w.title }}</a>{% endfor %}
@@ -144,4 +142,59 @@ I am a PhD student at the University of California, Santa Cruz, advised by <a hr
   });
 })();
 
+
+/* Clicking Ginger pats her: a hand drops in, she squishes, and "PAT" bursts apart.
+   Each click spawns its own hand and letters (removed when done), so pats stack. */
+(function () {
+  var dog = document.querySelector('.about-dog');
+  if (!dog) { return; }
+  var img = dog.querySelector('.about-dog__img');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function spawn(el, ms) {
+    dog.appendChild(el);
+    setTimeout(function () { el.remove(); }, ms);
+  }
+  function jitter(range) { return (Math.random() - 0.5) * range; }
+  dog.addEventListener('click', function () {
+    var hand = document.createElement('span');
+    hand.className = 'about-dog__hand';
+    hand.setAttribute('aria-hidden', 'true');
+    hand.textContent = '🫳';
+    hand.style.marginLeft = jitter(0.3) + 'em';
+    spawn(hand, 1000);
+
+    var pat = document.createElement('span');
+    pat.className = 'about-dog__pat';
+    pat.setAttribute('aria-hidden', 'true');
+    pat.style.marginTop = jitter(1.2) + 'em';
+    pat.style.marginRight = jitter(1) + 'em';
+    'PAT'.split('').forEach(function (letter, i) {
+      var span = document.createElement('span');
+      var spread = i - 1;  /* -1, 0, 1: left, middle, right */
+      span.textContent = letter;
+      span.style.setProperty('--dx', (spread * 1.4 + jitter(0.8)) + 'em');
+      span.style.setProperty('--dy', -(1.1 + Math.random() * 0.9) + 'em');
+      span.style.setProperty('--rot', (spread * 28 + jitter(24)) + 'deg');
+      pat.appendChild(span);
+    });
+    spawn(pat, 1500);
+
+    /* squish when this pat's hand lands, starting from her current shape so
+       rapid pats chain into each other instead of resetting */
+    if (!still) {
+      setTimeout(function () {
+        var from = getComputedStyle(img).transform;
+        img.getAnimations().forEach(function (a) { a.cancel(); });
+        img.animate([
+          { transform: from === 'none' ? 'none' : from },
+          { transform: 'scale(1.12, 0.6)', offset: 0.14 },
+          { transform: 'scale(0.95, 1.07)', offset: 0.36 },
+          { transform: 'scale(1.03, 0.97)', offset: 0.55 },
+          { transform: 'none', offset: 0.72 },
+          { transform: 'none' }
+        ], { duration: 720, easing: 'ease-out' });
+      }, 230);
+    }
+  });
+})();
 </script>

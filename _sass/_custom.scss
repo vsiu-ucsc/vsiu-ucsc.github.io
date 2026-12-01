@@ -299,43 +299,13 @@ $sidebar-gutter: 64px;
 
 /*
    Entry lists: a label column (venue, date, outlet) beside a title/meta/links
-   body. Shared by news, publications, media, service and open source.
+   body. Used by publications and experience.
    ========================================================================== */
 
 .entry-list {
   margin: 0;
   padding: 0;
   list-style: none;
-
-  /* the news box: a framed panel of exactly four equal rows, scrolling one row
-     per click like a dial, with an always-visible scrollbar as the cue */
-  &--scroll {
-    --news-row: 3.6em;
-    box-sizing: content-box;
-    height: calc(var(--news-row) * 4);
-    margin-top: 1.25em;
-    padding: 0 0.5em 0 1.2em;
-    border: 1px solid var(--global-border-color);
-    border-radius: 10px;
-    background: var(--global-surface-color);
-    overflow-y: auto;
-    scroll-snap-type: y mandatory;
-
-    &::-webkit-scrollbar {
-      width: 14px;
-    }
-
-    &::-webkit-scrollbar-thumb {
-      border: 4px solid transparent;
-      border-radius: 999px;
-      background: var(--global-dark-border-color);
-      background-clip: content-box;
-    }
-
-    @media (max-width: $small) {
-      --news-row: 6em;
-    }
-  }
 }
 
 .entry-group {
@@ -359,35 +329,6 @@ $sidebar-gutter: 64px;
 
   &:last-child {
     border-bottom: 0;
-  }
-
-  .entry-list--scroll & {
-    align-content: center;
-    align-items: center;
-    height: var(--news-row);
-    margin: 0;
-    padding: 0;
-    scroll-snap-align: start;
-
-    .entry__label {
-      padding-top: 0;
-    }
-
-    .entry__body {
-      display: -webkit-box;
-      overflow: hidden;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 2;
-
-      @media (max-width: $small) {
-        -webkit-line-clamp: 4;
-      }
-    }
-  }
-
-  /* short labels such as dates need less room */
-  .entry-list--narrow & {
-    grid-template-columns: 5.5em 1fr;
   }
 
   /* room for a venue and two topic chips side by side */
@@ -436,6 +377,14 @@ $sidebar-gutter: 64px;
     margin-top: 0.45em;
     font-size: $type-size-5 * 0.85;
     font-weight: 600;
+  }
+
+  /* placeholder where linked work will go, e.g. a manuscript not yet public */
+  &__note {
+    margin-top: 0.45em;
+    font-size: $type-size-5 * 0.85;
+    font-style: italic;
+    color: var(--global-text-color-light);
   }
 
   /* topic chips under the venue, in the label column */
@@ -588,60 +537,191 @@ $sidebar-gutter: 64px;
 
 /*
    Experience: grayscale org badges under the bio, and logos in the timeline.
-   Logos are drawn for white; in the dark theme they are inverted to white
-   rather than set on a white tile, so the badges stay black-and-white.
+   Badges use symbol-only marks drawn in the text color; the timeline uses the
+   full-color logos, on a white tile in the dark theme.
    ========================================================================== */
 
 .badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em;
-  margin: 1em 0 1.25em;
+  gap: 0.75em;
+  margin: 1.1em 0 1.4em;
 }
 
+/* a coin with the org's symbol pressed into it; marks are symbol-only crops
+   in images/orgs/marks/, used as a mask so they take the theme's text color */
 .page__content a.badge {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 0.55em;
-  padding: 0.3em 0.75em;
+  justify-content: center;
+  width: 2.7em;
+  height: 2.7em;
   border: 1px solid var(--global-border-color);
-  border-radius: 999px;
-  font-size: $type-size-6;
-  font-weight: 600;
-  color: var(--global-text-color-light);
+  border-radius: 50%;
+  background:
+    linear-gradient(150deg, rgba(255, 255, 255, 0.09), rgba(0, 0, 0, 0.1)),
+    var(--global-surface-color, var(--global-bg-color));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.12),
+    0 2px 5px rgba(0, 0, 0, 0.18);
   text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
-    color: var(--global-text-color);
-    border-color: var(--global-text-color-light);
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.12),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.12),
+      0 4px 10px rgba(0, 0, 0, 0.22);
   }
 }
 
-.badge__logo,
-.job__logo img {
-  filter: grayscale(1);
-
-  html[data-theme="dark"] & {
-    filter: grayscale(1) invert(1);
-  }
-}
-
-.badge__logo {
+/* the shadow lives on a wrapper because a mask would clip its own filter */
+.badge__face {
   display: block;
-  width: auto;
-  height: 1.1em;
+  filter:
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18))
+    drop-shadow(0 -1px 0 rgba(0, 0, 0, 0.35));
+}
+
+.badge__mark {
+  display: block;
+  width: 1.45em;
+  height: 1.45em;
+  background: var(--global-text-color);
+  opacity: 0.82;
+  -webkit-mask: var(--mark) center / contain no-repeat;
+  mask: var(--mark) center / contain no-repeat;
+}
+
+.page__content .badge__count {
+  position: absolute;
+  top: -0.35em;
+  right: -0.55em;
+  padding: 0.15em 0.4em;
+  border: 2px solid var(--global-bg-color);
+  border-radius: 999px;
+  font-size: 0.6em;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--global-bg-color);
+  background: var(--global-text-color);
+}
+
+.job__logo-row {
+  margin-bottom: 0.35em;
+  line-height: 0;
 }
 
 .job__logo {
-  margin-right: 0.6em;
-  vertical-align: -0.2em;
 
+  /* full-color logo; in the dark theme it keeps .affiliation__logo's white tile */
   html[data-theme="dark"] & {
-    padding: 0;
-    background: none;
+    padding: 0.2em 0.35em;
   }
 
   img {
-    height: 1.1em;
+    height: 1.3em;
   }
+}
+
+/*
+   About: a small cutout of the dog in the empty space right of the topic
+   chips and badges, its paws on the next heading's rule. A plain cutout
+   (Apple Vision subject mask), so it sits on either theme as is. Kept small
+   on purpose; hovering shows her name. Hidden on narrow screens.
+   ========================================================================== */
+
+.about-extras {
+  position: relative;
+}
+
+.about-dog {
+  position: absolute;
+  z-index: 1;
+  right: 1.5em;
+  bottom: -6.2em;
+  height: 6.8em;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+
+  @media (max-width: $small) {
+    display: none;
+  }
+
+  /* squished from the floor up by the script (Web Animations) on each pat */
+  &__img {
+    display: block;
+    width: auto;
+    height: 100%;
+    transform-origin: 50% 100%;
+  }
+
+  /* one hand per pat, spawned by the script and removed when its drop ends */
+  &__hand {
+    position: absolute;
+    z-index: 2;
+    top: -1.6em;
+    left: 12%;
+    font-size: 2.1em;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    animation: pat-hand 0.95s ease-in-out;
+  }
+
+  /* comic lettering beside her head; one burst per pat, spawned by the script */
+  &__pat {
+    position: absolute;
+    z-index: 2;
+    top: -0.2em;
+    right: 82%;
+    display: flex;
+    gap: 0.02em;
+    font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+    font-size: 1.6em;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+
+    span {
+      display: inline-block;
+      color: #ffd23f;
+      -webkit-text-stroke: 0.06em #1a1a1a;
+      paint-order: stroke fill;
+      text-shadow: 0.06em 0.08em 0 #1a1a1a;
+      opacity: 0;
+      animation: pat-letter 1.1s 0.28s ease-out both;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__hand,
+    &__pat {
+      display: none;
+    }
+  }
+}
+
+@keyframes pat-hand {
+  0% { opacity: 0; transform: translateY(-1.2em) rotate(-10deg); }
+  22% { opacity: 1; transform: translateY(0.35em) rotate(0); }
+  34% { transform: translateY(1.35em); }
+  48% { opacity: 1; transform: translateY(0.9em); }
+  72% { opacity: 1; transform: translateY(-0.5em) rotate(6deg); }
+  100% { opacity: 0; transform: translateY(-1.3em) rotate(8deg); }
+}
+
+@keyframes pat-letter {
+  0% { opacity: 0; transform: scale(0.3); }
+  14% { opacity: 1; transform: scale(1.25) rotate(calc(var(--rot) * 0.25)); }
+  32% { opacity: 1; transform: scale(1) rotate(calc(var(--rot) * 0.25)); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0.85) rotate(var(--rot)); }
 }

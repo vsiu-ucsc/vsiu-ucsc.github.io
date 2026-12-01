@@ -4,6 +4,7 @@
 #   org, logo, role, when - required
 #   area                  - optional one-line focus
 #   work                  - optional public outputs: [{title, url}]
+#   note                  - optional placeholder shown where work would be
 
 - org: Scale AI
   logo: scale.png
@@ -15,6 +16,7 @@
   role: Research Scientist Intern
   when: Summer 2026
   area: Post-training agents
+  note: Public manuscript coming soon
 - org: Scale AI
   logo: scale.png
   role: Visiting Researcher

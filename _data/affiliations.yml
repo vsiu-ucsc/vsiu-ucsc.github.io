@@ -1,10 +1,13 @@
 # Current affiliation shown in the sidebar under the bio. Logos live in
-# images/orgs/ (transparent PNGs, drawn for a white background). Industry
-# stints live in experience.yml instead.
+# images/orgs/ (transparent PNGs, drawn for a white background). Full industry
+# history lives in experience.yml.
 
 - heading: Currently
   items:
     - org: UC Santa Cruz
-      role: PhD Student
+      role: PhD Candidate
       logo: ucsc.png
       url: https://www.ucsc.edu/
+    - org: Scale AI
+      role: Research Intern
+      logo: scale.png
